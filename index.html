@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federal Reserve Economic Data Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="fed-icon" viewBox="0 0 100 100" width="40" height="40">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <text x="50" y="58" text-anchor="middle" font-size="24" font-weight="bold" fill="currentColor">FED</text>
+                </svg>
+                <h1>Federal Reserve Economic Data Dashboard</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="overview">Overview</button>
+                <button class="nav-btn" data-section="interest-rates">Interest Rates</button>
+                <button class="nav-btn" data-section="employment">Employment</button>
+                <button class="nav-btn" data-section="inflation">Inflation</button>
+                <button class="nav-btn" data-section="gdp">GDP</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Key Metrics Bar -->
+        <section class="metrics-bar">
+            <div class="metric-card">
+                <span class="metric-label">Federal Funds Rate</span>
+                <span class="metric-value" id="fed-funds-rate">5.33%</span>
+                <span class="metric-change positive">+0.00%</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Unemployment Rate</span>
+                <span class="metric-value" id="unemployment-rate">3.7%</span>
+                <span class="metric-change negative">-0.1%</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">CPI Inflation (YoY)</span>
+                <span class="metric-value" id="cpi-rate">3.4%</span>
+                <span class="metric-change negative">-0.1%</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">GDP Growth (QoQ)</span>
+                <span class="metric-value" id="gdp-growth">3.3%</span>
+                <span class="metric-change positive">+0.8%</span>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section id="overview" class="dashboard-section active">
+            <h2 class="section-title">Economic Overview</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Federal Funds Rate History</h3>
+                    <canvas id="fed-funds-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Unemployment Rate</h3>
+                    <canvas id="unemployment-overview-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Inflation Trends (CPI vs PCE)</h3>
+                    <canvas id="inflation-overview-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Real GDP Growth</h3>
+                    <canvas id="gdp-overview-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interest Rates Section -->
+        <section id="interest-rates" class="dashboard-section">
+            <h2 class="section-title">Interest Rates</h2>
+            <div class="charts-grid">
+                <div class="chart-container wide">
+                    <h3>Federal Funds Rate - Historical</h3>
+                    <canvas id="fed-funds-historical-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Treasury Yield Curve</h3>
+                    <canvas id="yield-curve-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Treasury Rates by Maturity</h3>
+                    <canvas id="treasury-rates-chart"></canvas>
+                </div>
+            </div>
+            <div class="data-table-container">
+                <h3>Current Interest Rates</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rate Type</th>
+                            <th>Current</th>
+                            <th>1 Month Ago</th>
+                            <th>1 Year Ago</th>
+                            <th>Change (1Y)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="interest-rates-table">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Employment Section -->
+        <section id="employment" class="dashboard-section">
+            <h2 class="section-title">Employment Data</h2>
+            <div class="charts-grid">
+                <div class="chart-container wide">
+                    <h3>Unemployment Rate - Historical</h3>
+                    <canvas id="unemployment-historical-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Nonfarm Payrolls (Monthly Change)</h3>
+                    <canvas id="nonfarm-payrolls-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Labor Force Participation Rate</h3>
+                    <canvas id="labor-participation-chart"></canvas>
+                </div>
+            </div>
+            <div class="data-table-container">
+                <h3>Employment Statistics</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Indicator</th>
+                            <th>Current</th>
+                            <th>Previous</th>
+                            <th>1 Year Ago</th>
+                            <th>Change (1Y)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employment-table">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Inflation Section -->
+        <section id="inflation" class="dashboard-section">
+            <h2 class="section-title">Inflation Metrics</h2>
+            <div class="charts-grid">
+                <div class="chart-container wide">
+                    <h3>Consumer Price Index (CPI) - Year over Year</h3>
+                    <canvas id="cpi-historical-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>PCE Price Index</h3>
+                    <canvas id="pce-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Core vs Headline Inflation</h3>
+                    <canvas id="core-headline-chart"></canvas>
+                </div>
+            </div>
+            <div class="data-table-container">
+                <h3>Inflation Indicators</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Indicator</th>
+                            <th>Current</th>
+                            <th>Previous</th>
+                            <th>1 Year Ago</th>
+                            <th>Fed Target</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inflation-table">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- GDP Section -->
+        <section id="gdp" class="dashboard-section">
+            <h2 class="section-title">Gross Domestic Product</h2>
+            <div class="charts-grid">
+                <div class="chart-container wide">
+                    <h3>Real GDP Growth Rate (Quarterly)</h3>
+                    <canvas id="gdp-historical-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>GDP Components</h3>
+                    <canvas id="gdp-components-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Real GDP Level</h3>
+                    <canvas id="gdp-level-chart"></canvas>
+                </div>
+            </div>
+            <div class="data-table-container">
+                <h3>GDP Statistics</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Quarter</th>
+                            <th>GDP Growth</th>
+                            <th>Consumption</th>
+                            <th>Investment</th>
+                            <th>Gov. Spending</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gdp-table">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Data sourced from Federal Reserve Economic Data (FRED) | Last updated: <span id="last-updated"></span></p>
+        <p class="disclaimer">This dashboard displays sample data for demonstration purposes. For official data, visit <a href="https://fred.stlouisfed.org" target="_blank">FRED</a>.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
